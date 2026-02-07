@@ -38,8 +38,8 @@ export function CombatVFX() {
     // Actually, sparks need position and expansion.
     // Let's make a new text interface or just use 'start' and 'life'.
 
-    const handleCollision = useCallback((_sender: any, data: { position: { x: number, y: number, z: number } }) => {
-        const { position } = data;
+    const handleCollision = useCallback((_sender: any, data: any) => {
+        const { position } = data as { position: { x: number, y: number, z: number } };
         const newSpark: AttackBeam = {
             id: `spark_${Math.random()}`,
             start: [position.x, position.y, position.z],

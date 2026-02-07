@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState, useCallback, useMemo } from 'react';
-import { Mesh, Color } from 'three';
+import { Mesh, Color, BufferGeometry, Float32BufferAttribute, LineBasicMaterial, Line } from 'three';
 import { useFrame } from '@react-three/fiber';
 import { Billboard, Text } from '@react-three/drei';
 import { NodeEntity, FACTION_COLOR_HEX, Faction } from '../domain';
@@ -214,19 +214,22 @@ export function NodeView({ nodeEntity }: NodeViewProps) {
             </mesh>
 
             {/* Border Outline - Dim if fogged */}
-            {/* @ts-ignore */}
-            <line
-                position={[0, 0.11, 0]}
-                rotation={[-Math.PI / 2, 0, 0]}
-            >
-                <bufferGeometry>
-                    <bufferAttribute
-                        attach="attributes-position"
-                        args={[new Float32Array(shapeToRender.getPoints().flatMap(p => [p.x, p.y, 0])), 3]}
-                    />
-                </bufferGeometry>
-                <lineBasicMaterial color={isVisible ? "#ffffff" : "#444444"} opacity={isVisible ? 0.6 : 0.2} transparent />
-            </line>
+            {useMemo(() => {
+                const points = shapeToRender.getPoints();
+                const geometry = new BufferGeometry();
+                geometry.setAttribute('position', new Float32BufferAttribute(
+                    points.flatMap(p => [p.x, p.y, 0]), 3
+                ));
+                const material = new LineBasicMaterial({
+                    color: isVisible ? '#ffffff' : '#444444',
+                    opacity: isVisible ? 0.6 : 0.2,
+                    transparent: true
+                });
+                const lineObj = new Line(geometry, material);
+                lineObj.position.set(0, 0.11, 0);
+                lineObj.rotation.set(-Math.PI / 2, 0, 0);
+                return <primitive object={lineObj} />;
+            }, [shapeToRender, isVisible])}
 
             {/* 2. Central Fortress Model */}
             {/* Capital Cities (HQs) are larger and have extra defenses */}

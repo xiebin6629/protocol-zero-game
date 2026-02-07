@@ -5,13 +5,10 @@
 
 import { useEffect, useRef } from 'react';
 import { useGameStore } from '../state';
-import { Faction } from '../domain';
 import { getMediator, COMBAT_EVENTS } from '../core';
 import type { NodePosition } from '../domain';
-import { HEX_SIZE } from '../utils/HexUtils';
 
 const INTERCEPTION_RADIUS = 2.4; // Reduced to 80% of 3.0
-const NEUTRAL_ATTACK_RADIUS = HEX_SIZE * 1.1; // Reduced to fit visual range better
 const CHECK_INTERVAL = 200;
 
 export function InterceptionManager() {
@@ -24,7 +21,7 @@ export function InterceptionManager() {
 
         const intervalId = setInterval(() => {
             const state = useGameStore.getState();
-            const { nodes, dataLinks, initiateAttack } = state;
+            const { nodes, dataLinks } = state;
 
             // Universal Defense Logic
             // All nodes (Player, Enemy, Neutral) will fire upon trespassing enemies

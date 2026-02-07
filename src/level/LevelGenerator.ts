@@ -115,7 +115,7 @@ export class LevelGenerator {
             const pos = axialToWorldLocal(coord.q, coord.r);
             const key = `${coord.q},${coord.r}`;
 
-            let faction = Faction.NEUTRAL;
+            let faction: Faction = Faction.NEUTRAL;
             let name = "Sector";
             let units = 10;
             let maxUnits = 50;

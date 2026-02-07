@@ -4,7 +4,8 @@
  */
 
 import { useGameStore } from '../state';
-import type { NodeEntityConfig, Faction, ProtocolType } from '../domain';
+import { Faction } from '../domain';
+import type { NodeEntityConfig, ProtocolType } from '../domain';
 
 /**
  * JSON Level Schema

@@ -818,7 +818,7 @@ export const useGameStore = create<GameStore>()(
             const savedData = GamePersistence.load();
             if (!savedData) return false;
 
-            const { resetGame, addNode } = get();
+            const { resetGame } = get();
             resetGame();
 
             const globalMap = new GlobalMap();

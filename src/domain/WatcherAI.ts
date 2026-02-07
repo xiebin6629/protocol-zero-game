@@ -193,7 +193,6 @@ export class WatcherAI {
      */
     private analyzeSector(sector: SectorNode, globalMap: GlobalMap): AIDecision[] {
         const decisions: AIDecision[] = [];
-        const allSectors = globalMap.getSectors();
 
         // Skip if sector has too few units
         if (sector.units <= this.config.minDefenseUnits) {

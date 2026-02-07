@@ -5,14 +5,6 @@
 
 import { Shape } from 'three';
 
-// Define the map bounds - slightly larger to ensure coverage
-const MAP_BOUNDS = {
-    minX: -15,
-    maxX: 15,
-    minZ: -10,
-    maxZ: 10
-};
-
 interface Point {
     x: number;
     y: number;
@@ -140,12 +132,4 @@ function clipPolygon(subjectPoly: Point[], px: number, py: number, nx: number, n
     }
 
     return newPoly;
-}
-
-// Unused but kept for reference
-function shrinkPolygon(poly: Point[], center: Point, amount: number): Point[] {
-    return poly.map(p => ({
-        x: p.x + (center.x - p.x) * amount,
-        y: p.y + (center.y - p.y) * amount
-    }));
 }

@@ -5,8 +5,7 @@
 
 import { useRef, useCallback, useEffect, useMemo } from 'react';
 import { useThree } from '@react-three/fiber';
-import { Raycaster, Vector3, Plane as ThreePlane, Vector2, Shape } from 'three';
-import { computeVoronoiCell } from '../utils/VoronoiUtils';
+import { Raycaster, Vector3, Plane as ThreePlane, Vector2 } from 'three';
 import { Environment } from '@react-three/drei';
 import { useGameStore, useIsDragging, useDragSourceId, useDragPosition } from '../state';
 import { NodeView } from './NodeView';
@@ -147,19 +146,6 @@ export function GameScene() {
 
     // Convert nodes Map to array for rendering
     const nodeArray = useMemo(() => Array.from(nodes.values()), [nodes]);
-
-    // Compute Voronoi shapes for all nodes
-    // Memoize this heavily as it's computationally intensive
-    const nodeShapes = useMemo(() => {
-        const seeds = nodeArray.map(n => ({ id: n.id, position: n.position }));
-        const shapes = new Map<string, Shape>();
-
-        seeds.forEach(seed => {
-            shapes.set(seed.id, computeVoronoiCell(seed.id, seeds));
-        });
-
-        return shapes;
-    }, [nodeArray]);
 
     // Store clearSelection action
     const clearSelection = useGameStore((state) => state.clearSelection);
