@@ -1,0 +1,34 @@
+/**
+ * Global index styles
+ */
+
+:root {
+  /* Color palette */
+  --color-player: #00ff88;
+  --color-enemy: #ff4444;
+  --color-neutral: #888888;
+  --color-background: #0a0a0f;
+  --color-panel: rgba(0, 0, 0, 0.6);
+
+  /* Typography */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Rendering */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Color scheme */
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--color-background);
+  color: white;
+}
